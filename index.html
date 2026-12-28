@@ -1,0 +1,775 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Salwa! 🎂</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Playfair+Display:wght@700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: #875d77;
+    background:
+        radial-gradient(circle at 10% 15%, #ffe0ed, transparent 35%),
+        radial-gradient(circle at 90% 20%, #e7dcff, transparent 35%),
+        linear-gradient(135deg, #fff9f3, #fff0f6, #f5efff);
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 45px 15px;
+}
+
+.tag {
+    background: white;
+    padding: 10px 22px;
+    border-radius: 30px;
+    color: #d47ca6;
+    font-size: 12px;
+    letter-spacing: 2px;
+    box-shadow: 0 5px 20px #e8c5d855;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 7vw, 58px);
+    color: #c56f9d;
+    margin: 20px 0 8px;
+}
+
+.subtitle {
+    color: #a18498;
+    line-height: 1.8;
+}
+
+/* MUSIC BUTTON */
+
+.music-control {
+    margin: 25px auto;
+    text-align: center;
+}
+
+.music-button {
+    background: linear-gradient(120deg, #e99cbd, #c4a2e9);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 40px;
+    border: none;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 8px 22px #d6a7c966;
+}
+
+.music-button.playing {
+    background: linear-gradient(120deg, #c4a2e9, #e99cbd);
+}
+
+.music-note {
+    font-size: 20px;
+    display: inline-block;
+    margin-right: 7px;
+}
+
+.music-button.playing .music-note {
+    animation: musicBounce .6s infinite alternate;
+}
+
+@keyframes musicBounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-5px); }
+}
+
+/* CAKE */
+
+.cake-area {
+    position: relative;
+    width: 320px;
+    height: 300px;
+    margin: 30px auto 10px;
+}
+
+.cake {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 270px;
+}
+
+.plate {
+    height: 18px;
+    width: 290px;
+    background: linear-gradient(#fff, #e9d8e5);
+    border-radius: 50%;
+    margin: auto;
+    box-shadow: 0 7px 12px #b88da866;
+}
+
+.layer {
+    position: relative;
+    margin: auto;
+    border-radius: 12px 12px 9px 9px;
+    box-shadow: inset 0 -7px 0 #0000000d;
+}
+
+.bottom {
+    width: 260px;
+    height: 75px;
+    background: linear-gradient(90deg, #ef9bb9, #ffd0df, #ef9bb9);
+}
+
+.middle {
+    width: 215px;
+    height: 65px;
+    background: linear-gradient(90deg, #f9c4d6, #fff0e7, #f9c4d6);
+    margin-top: -3px;
+}
+
+.top {
+    width: 170px;
+    height: 55px;
+    background: linear-gradient(90deg, #f3a8c7, #ffe1eb, #f3a8c7);
+    margin-top: -3px;
+}
+
+.icing {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 14px;
+    background: #fff4f5;
+    border-radius: 12px 12px 50% 50%;
+}
+
+.icing::after {
+    content: "";
+    position: absolute;
+    width: 12px;
+    height: 20px;
+    background: #fff4f5;
+    border-radius: 0 0 10px 10px;
+    left: 25%;
+    top: 5px;
+    box-shadow: 45px 2px #fff4f5, 90px 0 #fff4f5;
+}
+
+.cherry {
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    border-radius: 50%;
+    background: #e85f86;
+    top: -12px;
+    left: 50%;
+    box-shadow: 0 3px 5px #9d4766;
+}
+
+/* CANDLE */
+
+.candle {
+    position: absolute;
+    bottom: 190px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 48px;
+    background: repeating-linear-gradient(
+        45deg, #fff 0 6px, #ef9bb9 6px 12px
+    );
+    border-radius: 4px;
+    z-index: 5;
+}
+
+.flame {
+    position: absolute;
+    width: 17px;
+    height: 25px;
+    top: -27px;
+    left: -2px;
+    background: radial-gradient(
+        ellipse at 50% 70%,
+        #fff8a8 10%, #ffb347 55%, #ff7185 100%
+    );
+    border-radius: 50%;
+    animation: flicker .5s infinite alternate;
+    filter: drop-shadow(0 0 8px #ffbd61);
+    transform-origin: bottom;
+}
+
+@keyframes flicker {
+    from { transform: rotate(-7deg) scale(.95); }
+    to { transform: rotate(7deg) scale(1.08); }
+}
+
+.candle.off .flame {
+    display: none;
+}
+
+.smoke {
+    display: none;
+    position: absolute;
+    top: -35px;
+    left: 2px;
+    font-size: 20px;
+}
+
+.candle.off .smoke {
+    display: block;
+    animation: smoke 1.5s forwards;
+}
+
+@keyframes smoke {
+    to {
+        transform: translateY(-35px);
+        opacity: 0;
+    }
+}
+
+/* DECORATION */
+
+.decor {
+    position: absolute;
+    font-size: 24px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    50% { transform: translateY(-15px) rotate(10deg); }
+}
+
+.d1 { top: 20px; left: 5px; }
+.d2 { top: 50px; right: 0; animation-delay: 1s; }
+.d3 { bottom: 65px; left: 0; animation-delay: 1.5s; }
+.d4 { bottom: 55px; right: 0; animation-delay: .5s; }
+
+/* BUTTON */
+
+button {
+    border: none;
+    padding: 15px 28px;
+    border-radius: 30px;
+    margin: 8px;
+    font-size: 15px;
+    font-weight: 700;
+    color: white;
+    background: linear-gradient(120deg, #f2a2c3, #c4a2e9);
+    box-shadow: 0 7px 20px #d6a7c966;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-4px);
+}
+
+/* BIRTHDAY MESSAGE */
+
+.message {
+    margin-top: 25px;
+    padding: 25px;
+    width: min(90%, 500px);
+    background: #ffffffd9;
+    border-radius: 22px;
+    box-shadow: 0 10px 30px #d8b5cb44;
+    display: none;
+    animation: appear .8s ease;
+    text-align: left;
+}
+
+.message h2 {
+    font-family: 'Playfair Display', serif;
+    color: #c56f9d;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+.message p {
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.signature {
+    margin-top: 22px;
+    color: #c56f9d;
+    font-weight: bold;
+    text-align: right;
+}
+
+/* SECRET LETTER */
+
+.secret-section {
+    margin: 65px auto 20px;
+    width: min(90%, 500px);
+    text-align: center;
+}
+
+.secret-section h2 {
+    font-family: 'Playfair Display', serif;
+    color: #c56f9d;
+    margin-bottom: 12px;
+}
+
+.envelope {
+    position: relative;
+    width: 230px;
+    height: 150px;
+    margin: 55px auto 25px;
+    background: #f3b6d0;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 12px 25px #d8a5c866;
+    transition: transform .3s;
+    perspective: 1000px;
+    z-index: 1;
+}
+
+.envelope:hover {
+    transform: translateY(-5px);
+}
+
+.letter-inside {
+    position: absolute;
+    width: 190px;
+    height: 125px;
+    background: #fffdfd;
+    top: 12px;
+    left: 20px;
+    border-radius: 8px;
+    transition: transform .8s ease;
+    z-index: 1;
+}
+
+.letter-inside::before {
+    content: "A little note for you ♡";
+    position: absolute;
+    top: 35px;
+    left: 0;
+    width: 100%;
+    font-size: 12px;
+    color: #d47ca6;
+}
+
+.envelope::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        145deg,
+        transparent 49.5%,
+        #e99cbd 50%
+    );
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 0 0 8px 8px;
+    z-index: 2;
+}
+
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-left: 115px solid transparent;
+    border-right: 115px solid transparent;
+    border-top: 90px solid #f9d0e1;
+    transform-origin: top;
+    transition: transform .7s ease;
+    z-index: 4;
+}
+
+.envelope.open::before {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .letter-inside {
+    transform: translateY(-105px);
+    z-index: 3;
+}
+
+.envelope-heart {
+    position: absolute;
+    top: 58px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 32px;
+    z-index: 5;
+    transition: opacity .3s;
+}
+
+.envelope.open .envelope-heart {
+    opacity: 0;
+}
+
+/* SECRET MESSAGE */
+
+.secret-message {
+    display: none;
+    background: #ffffffed;
+    border: 1px solid white;
+    padding: 25px;
+    border-radius: 22px;
+    line-height: 1.9;
+    box-shadow: 0 10px 30px #d8b5cb44;
+    animation: appear .8s ease;
+    text-align: left;
+}
+
+.secret-message h3 {
+    color: #c56f9d;
+    font-family: 'Playfair Display', serif;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+.secret-message p {
+    font-size: 14px;
+}
+
+/* ANIMATION */
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.confetti {
+    position: fixed;
+    top: -15px;
+    width: 10px;
+    height: 14px;
+    z-index: 20;
+    pointer-events: none;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* FOOTER */
+
+footer {
+    margin-top: 45px;
+    font-size: 12px;
+    color: #b295a8;
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+    .cake-area {
+        transform: scale(.9);
+        margin: 15px auto;
+    }
+
+    .message {
+        padding: 22px 18px;
+    }
+
+    .secret-message {
+        padding: 22px 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="tag">A LITTLE BIRTHDAY MAGIC ✨</div>
+
+    <h1>Happy Birthday, Salwa!</h1>
+
+    <p class="subtitle">
+        Make a wish, close your eyes,<br>
+        and let your dreams touch the sky. 💗
+    </p>
+
+    <!-- SECRET MUSIC PLAYER -->
+    <div class="music-control">
+        <audio id="birthdayMusic" loop preload="auto">
+    <source src="./music/monokrom.mp3" type="audio/mpeg">
+    </audio>
+
+        <button class="music-button" id="musicButton" onclick="toggleMusic()">
+            <span class="music-note">♫</span>
+            <span id="musicText">Play Music</span>
+        </button>
+    </div>
+
+    <!-- CAKE -->
+    <div class="cake-area">
+
+        <div class="decor d1">🌸</div>
+        <div class="decor d2">✨</div>
+        <div class="decor d3">🎀</div>
+        <div class="decor d4">🦋</div>
+
+        <div class="candle" id="candle">
+            <div class="flame"></div>
+            <div class="smoke">〰️</div>
+        </div>
+
+        <div class="cake">
+            <div class="layer top">
+                <div class="icing"></div>
+                <div class="cherry"></div>
+            </div>
+
+            <div class="layer middle">
+                <div class="icing"></div>
+            </div>
+
+            <div class="layer bottom">
+                <div class="icing"></div>
+            </div>
+
+            <div class="plate"></div>
+        </div>
+    </div>
+
+    <h2 style="color:#c56f9d; margin-bottom:10px;">
+        Make a Wish! 🕯️
+    </h2>
+
+    <p class="subtitle">
+        One candle, one wish, endless possibilities.
+    </p>
+
+    <button onclick="blowCandle()">💨 Tiup Lilinnya!</button>
+    <button onclick="resetCake()">🕯️ Nyalakan Lagi</button>
+
+    <!-- BIRTHDAY LETTER -->
+    <div class="message" id="message">
+
+        <h2>For Salwa, from Irun 💗</h2>
+
+        <p>
+            Cuyy!<br><br>
+
+            Sekarang kan ceritanya ur bday ye, semoga ni ye lu selalu punya
+            alasan untuk tersenyum okayy. don't porget ni buat
+            menikmati setiap proses yg udeh di running,
+            be the best ye, sama tetap jadi pribadi yang luar biasa okayyy brow.<br><br>
+
+            tetep jadi salwa yang ngesalwa bet gitu,
+            yg exitedd (walaupun gua nya kaga) bukannya kaga mau,
+            gengsi gua gede broww, da ah selalu inget gua ya cuyy.<br><br>
+
+            Keep shining, keep smiling, and keep being you!
+            You deserve all the happiness in the world. 💗
+        </p>
+
+        <div class="signature">
+            With lots of love, irun with u😎♡
+        </div>
+    </div>
+
+    <button onclick="celebrate()">🎉 Let's Celebrate!</button>
+
+    <!-- SECRET ENVELOPE -->
+    <div class="secret-section">
+
+        <h2>One More Thing... 💌</h2>
+
+        <p class="subtitle">
+            There's something My GPT want to tell you, Sal.
+        </p>
+
+        <div class="envelope" id="envelope" onclick="openSecret()">
+            <div class="letter-inside"></div>
+            <div class="envelope-heart">💗</div>
+        </div>
+
+        <p class="subtitle" id="envelopeHint">
+            Tap the envelope to open it ♡
+        </p>
+
+            💌 Open Your Secret Letter from Ti
+            (GPT irun)
+        </button>
+
+        <div class="secret-message" id="secretMessage">
+
+            <h3>Hiii, Salwaaa!! 💗🎀</h3>
+
+            <p>
+                Happy birthday, pretty human!! 🥳<br><br>
+
+                First of all, CONGRATULATIONS karena berhasil melewati satu tahun lagi
+                dengan segala plot twist kehidupan yang kadang random,
+                kadang bikin ngakak, kadang bikin pengen bilang "HAH, SERIUSAN NIH?!"<br><br>
+
+                Di umur yang baru ini, semoga makin banyak hal baik yang dateng ke hidup lu.
+                Semoga wishlist satu per satu bisa jadi kenyataan, rezekinya makin lancar, hatinya makin tenang,
+                dan senyumnya jangan sampai kalah sama masalah yang datang.😎♡<br><br>
+
+                Kalau hidup lagi nggak sesuai ekspektasi, it's okay.
+                Nggak semua hal harus selesai hari ini, nggak semua mimpi harus tercapai sekarang.
+                Take your time, enjoy your own journey, and please don't be too hard on yourself.
+                Jangan lupa,😎♡<br><br>
+
+                Oh iya, jangan lupa bahagia yaa! Jangan cuma sibuk jadi kuat sampai lupa
+                kalau diri sendiri juga butuh istirahat. You deserve good things,
+                genuine people, random happiness, and a thousand reasons to smile.
+                Pokoknya, stay cute, stay crazy, stay awesome,
+                and keep being the one and only Salwa Aulia Chairunnisa!! WKWKWK 😭💗😎♡<br><br>
+
+                Once again, HAPPY LEVEL UP DAYYY!! 🎂✨<br><br>
+
+                Sending virtual hugs, confetti, and unlimited good vibes just for you!<br><br>
+
+                — Ti(nama GPT gua), your virtual birthday buddy ♡<br><br>
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        Made with ♡ especially for Salwa · 2027
+    </footer>
+
+</div>
+
+<script>
+
+// TIUP LILIN
+function blowCandle() {
+    const candle = document.getElementById("candle");
+    const message = document.getElementById("message");
+
+    if (candle.classList.contains("off")) return;
+
+    candle.classList.add("off");
+    message.style.display = "block";
+
+    celebrate();
+
+    message.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+}
+
+// NYALAKAN LILIN KEMBALI
+function resetCake() {
+    document.getElementById("candle").classList.remove("off");
+    document.getElementById("message").style.display = "none";
+}
+
+// BUKA AMPLOP
+function openSecret() {
+    const envelope = document.getElementById("envelope");
+    const message = document.getElementById("secretMessage");
+    const button = document.getElementById("openEnvelopeButton");
+    const hint = document.getElementById("envelopeHint");
+
+    if (envelope.classList.contains("open")) return;
+
+    envelope.classList.add("open");
+    message.style.display = "block";
+
+    hint.textContent = "Your little surprise is here! 💗";
+    button.textContent = "💗 Letter Opened";
+    button.disabled = true;
+    button.style.opacity = "0.7";
+    button.style.cursor = "default";
+
+    celebrate();
+
+    setTimeout(() => {
+        message.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }, 500);
+}
+
+// CONFETTI
+function celebrate() {
+    const colors = [
+        "#f4a7c5",
+        "#c9a9ed",
+        "#ffda8a",
+        "#a8d8c8",
+        "#ffffff"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+        piece.style.animationDelay =
+            Math.random() * .8 + "s";
+
+        document.body.appendChild(piece);
+
+        setTimeout(() => {
+            piece.remove();
+        }, 5500);
+    }
+}
+
+// MUSIC PLAYER
+async function toggleMusic() {
+    const music = document.getElementById("birthdayMusic");
+    const button = document.getElementById("musicButton");
+    const text = document.getElementById("musicText");
+
+    if (music.paused) {
+        try {
+            await music.play();
+            text.textContent = "Pause Music";
+            button.classList.add("playing");
+        } catch (error) {
+            console.error("Music error:", error);
+            alert("Musik belum bisa diputar. Periksa lokasi dan nama file MP3 kamu ya!");
+        }
+    } else {
+        music.pause();
+        text.textContent = "Play Music";
+        button.classList.remove("playing");
+    }
+}
+
+// Jika lagu selesai atau berhenti
+document.getElementById("birthdayMusic").addEventListener("pause", function() {
+    document.getElementById("musicText").textContent = "Play Music";
+    document.getElementById("musicButton").classList.remove("playing");
+});
+
+</script>
+
+</body>
+</html>
